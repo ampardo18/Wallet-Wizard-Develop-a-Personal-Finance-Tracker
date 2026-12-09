@@ -14,6 +14,15 @@
   }
 }
 
+.back-button{
+    @apply md:cursor-pointer flex items-center gap-1 w-fit transform transition-transform duration-200 hover:scale-115 font-bold
+}
+
+.main-button{
+  @apply md:cursor-pointer bg-blue-400 rounded-2xl font-bold h-10 w-1/2 mx-auto transform transition-transform duration-200 hover:scale-110
+}
+
+
 body {
   @apply bg-black text-white
 }
