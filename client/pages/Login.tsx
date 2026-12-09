@@ -74,7 +74,7 @@ function Login(){
                         </button>
                     </div>  
                 </div>
-                <button type='submit' className='main-button mt-4'>Sign-in</button>
+                <button onClick={() => router.replace('/Dashboard')} type='submit' className='main-button mt-4'>Sign-in</button>
                 <div className='flex items-center my-2'>
                     <div className="flex-1 h-px bg-white" />
                     <span className="px-2 text-sm text-white">or</span>

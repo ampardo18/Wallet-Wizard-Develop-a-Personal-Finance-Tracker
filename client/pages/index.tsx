@@ -8,7 +8,7 @@ function Index() {
   return (
   <div className='min-h-screen select-none px-4 py-6'>
     <header className='flex justify-end'>
-      <button className='md:cursor-pointer font-bold rounded-lg bg-blue-400 h-10 w-20 transform transition-transform duration-200 hover:scale-110' onClick={() => router.push('/Login')}>Log-in</button>
+      <button className='md:cursor-pointer font-bold rounded-lg bg-red-400 h-10 w-20 transform transition-transform duration-200 hover:scale-110' onClick={() => router.push('/Login')}>Log-in</button>
     </header>
     <section className='mt-10 flex flex-col items-center justify-center space-y-4 text-center'>
       <h1 className='font-bold text-3xl'>Welcome to Wallet Wizard Financial Dashboard!</h1>

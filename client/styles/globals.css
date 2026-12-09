@@ -19,7 +19,7 @@
 }
 
 .main-button{
-  @apply md:cursor-pointer bg-blue-400 rounded-2xl font-bold h-10 w-1/2 mx-auto transform transition-transform duration-200 hover:scale-110
+  @apply md:cursor-pointer bg-red-400 rounded-2xl font-bold h-10 w-1/2 mx-auto transform transition-transform duration-200 hover:scale-110
 }
 
 
