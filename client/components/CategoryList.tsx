@@ -19,7 +19,7 @@ function CategoryList(){
 
     return(
         <div>
-            <h2 className="text-xl font-bold text-center p-2">Category List - <button onClick={() => router.push("/category/new")} className="bg-blue-300 font-bold w-28 border border-white cursor-pointer hover:bg-gray-300">Add New</button></h2>
+            <h2 className="text-xl font-bold text-center p-2">Category List - <button onClick={() => router.push("/category/new")} className="bg-red-400 font-bold w-28 rounded-lg cursor-pointer hover:bg-gray-300 hover:text-black">Add New</button></h2>
             <table>
             <thead>
                 <tr>
@@ -30,10 +30,9 @@ function CategoryList(){
             </thead>
             <tbody>
             {Array.isArray(category) && category.map((item, index) => (
-                <tr key={item.id} onClick={() => router.push(`/category/${item.id}`)} className="group cursor-pointer">
+                <tr key={item.id} onClick={() => router.push(`/category/${item.id}`)} className="group cursor-pointer hover:text-black hover:font-bold">
                     <td className="group-hover:bg-gray-200">{index + 1}</td>
                     <td className="group-hover:bg-gray-200">{item.category_name}</td>
-                    <td className="group-hover:bg-gray-200">{new Date(item.created_at).toLocaleString('en-US', {timeZoneName: 'short'})}</td>
                     <td onClick={(e) => e.stopPropagation()}>
                         <button className="cursor-pointer hover:scale-120 transition-transform" onClick={() => 
                         fetch(`${process.env.NEXT_PUBLIC_API_HOST}/api/category/${item.id}`, {
