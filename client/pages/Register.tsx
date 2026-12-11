@@ -32,7 +32,7 @@ function Register(){
             >
                 <MoveLeft/>
             </div>
-            <form onSubmit={handleRegister} className='flex flex-col space-y-4 p-4 bg-gray-700 rounded-lg shadow-md max-w-md w-full mx-auto mt-2'>
+            <form onSubmit={handleRegister} className='form-design'>
                 <h2 className='font-bold text-xl text-center'>
                     Register
                 </h2>

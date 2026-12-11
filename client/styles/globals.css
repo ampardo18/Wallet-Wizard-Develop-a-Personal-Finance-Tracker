@@ -22,6 +22,10 @@
   @apply md:cursor-pointer bg-red-400 rounded-2xl font-bold h-10 w-1/2 mx-auto transform transition-transform duration-200 hover:scale-110
 }
 
+.form-design{
+  @apply flex flex-col space-y-2 p-4 bg-gray-700 rounded-lg shadow-md max-w-md w-full mx-auto mt-2
+}
+
 
 body {
   @apply bg-black text-white

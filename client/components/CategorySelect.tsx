@@ -15,7 +15,7 @@ function CategorySelect({value, onChange}: {value: string, onChange: (e: React.C
     }, [])
 
     return(
-        <select className="flex-1 border rounded p-1" name="category_id" id="category_id" value={value} onChange={onChange} required>
+        <select className="w-full border-2 rounded p-1 focus:outline-none bg-gray-700" name="category_id" id="category_id" value={value} onChange={onChange} required>
             <option value="">Select Category</option>
             {Array.isArray(category) && category.map((item) =>(
                 <option key={item.id} value={item.id}>

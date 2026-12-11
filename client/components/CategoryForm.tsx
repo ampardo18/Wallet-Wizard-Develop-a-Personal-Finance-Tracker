@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/router';
+import {MoveLeft} from 'lucide-react'
 
 const CategoryForm = ({id}: {id:string}) => {
     const router = useRouter()
@@ -32,22 +33,30 @@ const CategoryForm = ({id}: {id:string}) => {
     }
 
     return(
-        <form onSubmit={handleSubmit} className="flex flex-col space-y-4 p-4 bg-gray-200 rounded-lg">
-            <h2 className="text-l font-bold text-center">Add Category</h2>
-            <div className="flex items-center space-x-4">
-                <label htmlFor="name">Name : </label>
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="flex-1 border rounded p-1"
-                />
+        <div className='min-h-scren px-4 py-6'>
+            <div
+                onClick={() => router.replace('/Dashboard')}
+                className='back-button'
+            >
+                <MoveLeft/>
             </div>
-            <button type="submit" className="bg-blue-400 font-bold w-full cursor-pointer hover:bg-blue-300">Add Category</button>
-        </form>
+            <form onSubmit={handleSubmit} className="form-design">
+                <h2 className="text-xl font-bold text-center">Add Category</h2>
+                <div className="flex flex-col mb-1">
+                    <label>Name</label>
+                    <input
+                        type="text"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        required
+                        className="w-full border-2 rounded p-1 focus:outline-none"
+                    />
+                </div>
+                <button type="submit" className="main-button mt-4" >Add Category</button>
+            </form>
+        </div>
+        
     )
 }
 

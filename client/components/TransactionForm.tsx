@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import CategorySelect from './CategorySelect';
 import { useRouter} from 'next/router';
+import {MoveLeft} from 'lucide-react'
 
 const TransactionForm = ({id}:{id:string}) => {
     const router = useRouter();
@@ -38,65 +39,70 @@ const TransactionForm = ({id}:{id:string}) => {
     }
 
     return(
-        <form onSubmit={handleSubmit} className="flex flex-col space-y-4 p-4 bg-gray-200 rounded-lg">
-            <h2 className="text-l font-bold text-center">Add Transaction</h2>
-            <div className="flex items-center space-x-4">
-                <label htmlFor="name">Name : </label>
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="flex-1 border rounded p-1"
-                />
+        <div className='min-h-screen px-4 py-6'>
+            <div
+                onClick={() => router.replace('/Dashboard')}
+                className='back-button'
+            >
+                <MoveLeft/>
             </div>
-            <div className="flex items-center space-x-4">
-                <label htmlFor="date">Date : </label>
-                <input
-                    type="date"
-                    id="date"
-                    name="date"
-                    value={formData.date}
-                    onChange={handleChange}
-                    required
-                    className="flex-1 border rounded p-1"
-                />
-            </div>
-            <div className="flex items-center space-x-4">
-                <label htmlFor="description">Description : </label>
-                <input
-                    type="text"
-                    id="description"
-                    name="description"
-                    value={formData.description}
-                    onChange={handleChange}
-                    required
-                    className="flex-1 border rounded p-1"
-                />
-            </div>
-            <div className="flex items-center space-x-4">
-                <label htmlFor="amount">Amount : </label>
-                $<input
-                    type="number"
-                    id="amount"
-                    name="amount"
-                    value={formData.amount}
-                    onChange={handleChange}
-                    required
-                    className="flex-1 border rounded p-1"
-                />
-            </div>
-            <div className="flex items-center space-x-4">
-                <label htmlFor="category">Category : </label>
-                <CategorySelect 
-                    value={formData.category_id}
-                    onChange={handleChange}
-                />
-            </div>
-            <button type="submit" className="bg-blue-400 font-bold w-full cursor-pointer hover:bg-blue-300">Add Transaction</button>
-        </form>
+            <form onSubmit={handleSubmit} className="form-design">
+                <h2 className="text-xl font-bold text-center">Add Transaction</h2>
+                <div className="flex flex-col mb-1">
+                    <label>Name</label>
+                    <input
+                        type="text"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        required
+                        className="w-full border-2 rounded p-1 focus:outline-none"
+                    />
+                </div>
+                <div className="flex flex-col mb-1">
+                    <label>Date</label>
+                    <input
+                        type="date"
+                        name="date"
+                        value={formData.date}
+                        onChange={handleChange}
+                        required
+                        className="w-full border-2 rounded p-1 focus:outline-none"
+                    />
+                </div>
+                <div className="flex flex-col mb-1">
+                    <label>Description</label>
+                    <input
+                        type="text"
+                        name="description"
+                        value={formData.description}
+                        onChange={handleChange}
+                        required
+                        className="w-full border-2 rounded p-1 focus:outline-none"
+                    />
+                </div>
+                <div className="flex flex-col mb-1">
+                    <label>Amount ($)</label>
+                    <input
+                        type="number"
+                        name="amount"
+                        value={formData.amount}
+                        onChange={handleChange}
+                        required
+                        className="w-full border-2 rounded p-1 focus:outline-none"
+                    />
+                </div>
+                <div className="flex flex-col mb-1">
+                    <label>Category</label>
+                    <CategorySelect 
+                        value={formData.category_id}
+                        onChange={handleChange}
+                
+                    />
+                </div>
+                <button type="submit" className="main-button mt-4">Add Transaction</button>
+            </form>
+        </div>
     )
 }
 

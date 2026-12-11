@@ -32,7 +32,7 @@ function Login(){
             >
                 <MoveLeft/>
             </div>
-            <form onSubmit={handleLogin} className='flex flex-col space-y-4 p-4 bg-gray-700 rounded-lg shadow-md max-w-md w-full mx-auto mt-2'>
+            <form onSubmit={handleLogin} className='form-design'>
                 <h2 className='font-bold text-xl text-center'>
                     Log-in
                 </h2>
